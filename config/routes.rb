@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :notes
 
 
   get "/", to: redirect("/#{I18n.default_locale}")
