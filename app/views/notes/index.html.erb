@@ -12,16 +12,17 @@
 
   <div id="notes" class="min-w-full divide-y divide-gray-200 space-y-5">
     <% if @notes.any? %>
-      <% @notes.each do |note| %>
-        <div class="flex flex-col sm:flex-row justify-between items-center pb-5 sm:pb-0">
-          <%= render note %>
-          <div class="w-full sm:w-auto flex flex-col sm:flex-row space-x-2 space-y-2">
-            <%= link_to "Show", note, class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-            <%= link_to "Edit", edit_note_path(note), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-            <%= button_to "Destroy", note, method: :delete, class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
-          </div>
-        </div>
-      <% end %>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <% @notes.each do |note| %>
+
+          <%= link_to edit_note_path(note), class:"block max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700" do %>
+
+            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white"><%= note.tag %></h5>
+            <p class="font-normal text-gray-700 dark:text-gray-400"><%= note.content %>.</p>
+          <% end %>
+
+        <% end %>
+      </div>
     <% else %>
       <p class="text-center my-10">No notes found.</p>
     <% end %>
