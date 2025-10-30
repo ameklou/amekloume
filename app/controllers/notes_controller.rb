@@ -1,4 +1,5 @@
 class NotesController < ApplicationController
+  layout "dashboard"
   before_action :set_note, only: %i[ show edit update destroy ]
 
   # GET /notes or /notes.json

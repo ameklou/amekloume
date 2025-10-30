@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  resources :notes
+
 
 
   get "/", to: redirect("/#{I18n.default_locale}")
@@ -8,6 +8,7 @@ Rails.application.routes.draw do
     get "/dashboard", to: "dashboard#index", as: "dashboard"
 
     scope "dashboard" do
+      resources :notes
 
     end
     root "pages#index"
